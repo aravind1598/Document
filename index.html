@@ -1,98 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>Gurusamy Family Documents</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
 <style>
 :root{
   --bg:#f3f1ec; --surface:#ffffff; --ink:#201c16; --muted:#6b6457;
-  --line:#e2ddd0; --accent:#8a5a2b; --accent-ink:#ffffff; color-scheme:light;
+  --line:#e2ddd0; --accent:#8a5a2b; --accent-ink:#ffffff; --danger:#b3261e;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#17150f; --surface:#23201a; --ink:#f1ede3; --muted:#a69d8a;
-    --line:#3a3528; --accent:#d6a35e; --accent-ink:#1a1308; color-scheme:dark;
+    --line:#3a3528; --accent:#d6a35e; --accent-ink:#1a1308; --danger:#f2b8b5;
+    color-scheme:dark;
   }
 }
-:root[data-theme="dark"]{
-  --bg:#17150f; --surface:#23201a; --ink:#f1ede3; --muted:#a69d8a;
-  --line:#3a3528; --accent:#d6a35e; --accent-ink:#1a1308; color-scheme:dark;
-}
 *{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:14px;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
-h1,h2,h3{font-family:"Space Grotesk","Inter",system-ui,sans-serif;margin:0}
-.topbar{
-  position:sticky; top:env(safe-area-inset-top,0px); z-index:10;
-  background:var(--bg); padding-top:14px; padding-bottom:10px;
-  border-bottom:1px solid var(--line);
-}
-body::before{
-  content:""; position:fixed; inset:0 0 auto;
-  height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg);
-}
-.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.title-row h1{font-size:1.35rem;letter-spacing:-0.01em}
-.count{font-size:0.8rem;color:var(--muted)}
-.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;-ms-overflow-style:none;scrollbar-width:none}
+img{max-width:100%}
+h1,h2{font-family:"Space Grotesk","Inter",system-ui,sans-serif;margin:0}
+[hidden]{display:none!important}
+
+/* lock screen */
+.lock{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center}
+.lock-card{width:100%;max-width:360px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.lock-card h1{font-size:1.25rem}
+.lock-card p{margin:0;color:var(--muted);font-size:0.85rem;line-height:1.5}
+.lock-card input{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.lock-card button{padding:12px;border:none;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.lock-card button:disabled{opacity:.6}
+.err{color:var(--danger);font-size:0.82rem;min-height:1.2em}
+
+/* vault */
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.title-row h1{font-size:1.25rem;letter-spacing:-0.01em}
+.count{font-size:0.78rem;color:var(--muted);white-space:nowrap}
+.head-right{display:flex;align-items:center;gap:10px}
+.pdf-btn{padding:6px 12px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:0.78rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.pdf-btn:disabled{opacity:.6}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{
-  scroll-snap-align:start; flex:0 0 auto; padding:8px 14px; border-radius:999px;
-  border:1px solid var(--line); background:var(--surface); color:var(--muted);
-  font-size:0.82rem; font-weight:600; white-space:nowrap; cursor:pointer;
-}
+.tab{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:0.82rem;font-weight:600;white-space:nowrap;cursor:pointer}
 .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-main{padding:20px 0 60px}
-.group{margin-bottom:34px}
-.group h2{
-  font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em;
-  color:var(--muted); margin-bottom:12px; padding-bottom:8px; border-bottom:1px solid var(--line);
-}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{
-  background:var(--surface); border:1px solid var(--line); border-radius:10px;
-  overflow:hidden; cursor:pointer; display:flex; flex-direction:column; min-width:0;
-}
-.card .thumb{aspect-ratio:3/4;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.card .label{padding:8px 10px 10px;font-size:0.78rem;font-weight:600;line-height:1.3}
-.card .sub{font-size:0.7rem;color:var(--muted);font-weight:500;padding:0 10px 10px;margin-top:-6px}
-.lightbox{
-  position:fixed; inset:0; background:rgba(10,8,4,0.92); z-index:100;
-  display:flex; flex-direction:column;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-  padding-left:env(safe-area-inset-left,0px); padding-right:env(safe-area-inset-right,0px);
-}
-.lightbox[hidden]{display:none!important}
-.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-left,0px)) 10px;color:#f1ede3}
-.lb-bar .lb-title{font-size:0.9rem;font-weight:600}
-.lb-bar button{background:rgba(255,255,255,0.12);border:none;color:#f1ede3;width:36px;height:36px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:0 0 auto}
+main{padding:18px 0 60px}
+.hint{font-size:0.75rem;color:var(--muted);margin:0 0 18px}
+.group{margin-bottom:30px}
+.group h2{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:860px){.grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;min-width:0;padding:0;text-align:left;font:inherit;color:inherit}
+.thumb{aspect-ratio:3/4;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.meta{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.label{font-size:0.8rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.sub{font-size:0.7rem;color:var(--muted);line-height:1.3;overflow-wrap:anywhere}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(10,8,4,0.94);z-index:100;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px 8px;color:#f1ede3}
+.lb-title{font-size:0.9rem;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.lb-actions{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.lb-bar .lb-dl{width:auto;height:38px;border-radius:19px;padding:0 14px;font:inherit;font-size:0.82rem;font-weight:600}
+.lb-bar button{background:rgba(255,255,255,0.14);border:none;color:#f1ede3;width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer;flex:0 0 auto}
 .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 8px 8px;overflow:auto}
 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
-.lb-nav{display:flex;justify-content:space-between;padding:0 max(16px,env(safe-area-inset-left,0px)) 16px;gap:10px}
-.lb-nav button{flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);color:#f1ede3;padding:10px;border-radius:8px;font-size:0.85rem;cursor:pointer}
-.lb-nav button:disabled{opacity:0.35;cursor:default}
-.hint{font-size:0.75rem;color:var(--muted);margin:-6px 0 20px}
+.lb-nav{display:flex;gap:10px;padding:0 16px 14px}
+.lb-nav button{flex:1;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);color:#f1ede3;padding:11px;border-radius:8px;font:inherit;font-size:0.85rem;cursor:pointer}
+.lb-nav button:disabled{opacity:.35;cursor:default}
 </style>
+</head>
+<body>
 
-<div class="topbar">
-  <div class="title-row">
+<div class="lock" id="lock">
+  <form class="lock-card" id="lockForm" autocomplete="off">
     <h1>Family Documents</h1>
-    <span class="count" id="countLabel"></span>
-  </div>
-  <div class="tabs" id="tabs"></div>
+    <p>Idhu private. Password potta mattum documents theriyum.</p>
+    <input id="pw" type="password" placeholder="Password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Password">
+    <div class="err" id="err" role="alert"></div>
+    <button id="unlockBtn" type="submit">Unlock</button>
+  </form>
 </div>
 
-<main>
-  <p class="hint">Tap any document to view it full size.</p>
-  <div id="groups"></div>
-</main>
+<div id="vault" hidden>
+  <div class="topbar">
+    <div class="title-row"><h1>Family Documents</h1><div class="head-right"><span class="count" id="countLabel"></span><button class="pdf-btn" id="pdfBtn" type="button">&#8681; PDF</button></div></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+  </div>
+  <main>
+    <p class="hint">Tap any document to view it full size.</p>
+    <div id="groups"></div>
+  </main>
+</div>
 
 <div class="lightbox" id="lightbox" hidden>
   <div class="lb-bar">
     <div class="lb-title" id="lbTitle"></div>
-    <button id="lbClose" aria-label="Close">&#10005;</button>
+    <div class="lb-actions"><button class="lb-dl" id="lbDl" type="button">&#8681; Download</button><button id="lbClose" aria-label="Close">&#10005;</button></div>
   </div>
   <div class="lb-stage"><img id="lbImg" alt=""></div>
   <div class="lb-nav">
@@ -101,161 +120,204 @@ main{padding:20px 0 60px}
   </div>
 </div>
 
+<script src="vault-data.js"></script>
 <script>
+
+const G_ID="Aravindhan — Identity", G_VEH="Aravindhan — Licence & Vehicle",
+      G_EDU="Aravindhan — Education & Certificates", G_FAM="Gurusamy & Shyamala — Family Documents";
 const DOCS = [
-  {cat:"aravind-id", group:"Aravindhan — Identity", label:"Aadhaar card (latest)", sub:"Front + back", src:"aravindhan_aadhaar_latest.jpg"},
-  {cat:"aravind-id", group:"Aravindhan — Identity", label:"Aadhaar card (front)", src:"aravindhan_aadhaar_front.jpg"},
-  {cat:"aravind-id", group:"Aravindhan — Identity", label:"Aadhaar card (back)", src:"aravindhan_aadhaar_back.jpg"},
-  {cat:"aravind-id", group:"Aravindhan — Identity", label:"Passport photo", src:"aravindhan_photo.jpg"},
-
-  {cat:"aravind-vehicle", group:"Aravindhan — Licence & Vehicle", label:"Driving licence", sub:"Front + back", src:"aravindhan_driving_licence.jpg"},
-  {cat:"aravind-vehicle", group:"Aravindhan — Licence & Vehicle", label:"Learner's licence", src:"aravindhan_learner_licence.jpg"},
-  {cat:"aravind-vehicle", group:"Aravindhan — Licence & Vehicle", label:"Vehicle RC", sub:"Royal Enfield Classic 350", src:"aravindhan_vehicle_rc.jpg"},
-  {cat:"aravind-vehicle", group:"Aravindhan — Licence & Vehicle", label:"Vehicle insurance", sub:"3-page policy", src:"aravindhan_vehicle_insurance.jpg"},
-
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"Birth certificate", src:"aravindhan_birth_cert.jpg"},
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"Transfer certificate", sub:"Page 1", src:"aravindhan_tc_p1.jpg"},
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"Transfer certificate", sub:"Page 2", src:"aravindhan_tc_p2.jpg"},
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"First graduate certificate", src:"aravindhan_first_graduate_cert.jpg"},
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"HSC marksheet", src:"aravindhan_hsc_marksheet.jpg"},
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"SSLC marksheet", src:"aravindhan_sslc.jpg"},
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"Community certificate", src:"aravindhan_community_cert.jpg"},
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"Hindi certificate", src:"aravindhan_hindi_cert.jpg"},
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"Old transfer certificate", src:"aravindhan_tc_old.jpg"},
-  {cat:"aravind-edu", group:"Aravindhan — Education & Certificates", label:"Bank passbook", src:"aravindhan_bank_passbook.jpg"},
-
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Voter ID — Gurusamy", sub:"Front", src:"family_voter_id_gurusamy_front.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Voter ID — Gurusamy", sub:"Back", src:"family_voter_id_gurusamy_back.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Voter ID — Shyamala", sub:"Front", src:"family_voter_id_shyamala_front.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Voter ID — Shyamala", sub:"Back", src:"family_voter_id_shyamala_back.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Aadhaar card", src:"family_aadhaar.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"PAN card", sub:"Front", src:"family_pan_front.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"PAN card", sub:"Back", src:"family_pan_back.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Driving licence", sub:"Page 1", src:"family_driving_licence_p1.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Driving licence", sub:"Page 2", src:"family_driving_licence_p2.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Vehicle RC", sub:"Front", src:"family_vehicle_rc_front.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Vehicle RC", sub:"Back", src:"family_vehicle_rc_back.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Community certificate", src:"family_community_cert.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Old transfer certificate", sub:"Serial 26/2000-2001, page 1", src:"family_tc_old2_p1.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Old transfer certificate", sub:"Serial 26/2000-2001, page 2", src:"family_tc_old2_p2.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Old transfer certificate", sub:"Serial 148/89-90, page 1", src:"family_tc_old_p1.jpg"},
-  {cat:"family", group:"Gurusamy & Shyamala — Family Documents", label:"Old transfer certificate", sub:"Serial 148/89-90, page 2", src:"family_tc_old_p2.jpg"},
+  {cat:"id",  group:G_ID,  label:"Aadhaar card (latest)", sub:"Front + back", f:"aravindhan_aadhaar_latest.jpg"},
+  {cat:"id",  group:G_ID,  label:"Aadhaar card (front)", f:"aravindhan_aadhaar_front.jpg"},
+  {cat:"id",  group:G_ID,  label:"Aadhaar card (back)", f:"aravindhan_aadhaar_back.jpg"},
+  {cat:"id",  group:G_ID,  label:"Passport photo", f:"aravindhan_photo.jpg"},
+  {cat:"veh", group:G_VEH, label:"Driving licence", sub:"Front + back", f:"aravindhan_driving_licence.jpg"},
+  {cat:"veh", group:G_VEH, label:"Learner's licence", f:"aravindhan_learner_licence.jpg"},
+  {cat:"veh", group:G_VEH, label:"Vehicle RC", sub:"Royal Enfield Classic 350", f:"aravindhan_vehicle_rc.jpg"},
+  {cat:"veh", group:G_VEH, label:"Vehicle insurance", sub:"3-page policy", f:"aravindhan_vehicle_insurance.jpg"},
+  {cat:"edu", group:G_EDU, label:"Birth certificate", f:"aravindhan_birth_cert.jpg"},
+  {cat:"edu", group:G_EDU, label:"Transfer certificate", sub:"Page 1", f:"aravindhan_tc_p1.jpg"},
+  {cat:"edu", group:G_EDU, label:"Transfer certificate", sub:"Page 2", f:"aravindhan_tc_p2.jpg"},
+  {cat:"edu", group:G_EDU, label:"First graduate certificate", f:"aravindhan_first_graduate_cert.jpg"},
+  {cat:"edu", group:G_EDU, label:"HSC marksheet", f:"aravindhan_hsc_marksheet.jpg"},
+  {cat:"edu", group:G_EDU, label:"SSLC marksheet", f:"aravindhan_sslc.jpg"},
+  {cat:"edu", group:G_EDU, label:"Community certificate", f:"aravindhan_community_cert.jpg"},
+  {cat:"edu", group:G_EDU, label:"Hindi certificate", f:"aravindhan_hindi_cert.jpg"},
+  {cat:"edu", group:G_EDU, label:"Old transfer certificate", f:"aravindhan_tc_old.jpg"},
+  {cat:"edu", group:G_EDU, label:"Bank passbook", f:"aravindhan_bank_passbook.jpg"},
+  {cat:"fam", group:G_FAM, label:"Voter ID — Gurusamy", sub:"Front", f:"family_voter_id_gurusamy_front.jpg"},
+  {cat:"fam", group:G_FAM, label:"Voter ID — Gurusamy", sub:"Back", f:"family_voter_id_gurusamy_back.jpg"},
+  {cat:"fam", group:G_FAM, label:"Voter ID — Shyamala", sub:"Front", f:"family_voter_id_shyamala_front.jpg"},
+  {cat:"fam", group:G_FAM, label:"Voter ID — Shyamala", sub:"Back", f:"family_voter_id_shyamala_back.jpg"},
+  {cat:"fam", group:G_FAM, label:"Aadhaar card", f:"family_aadhaar.jpg"},
+  {cat:"fam", group:G_FAM, label:"PAN card", sub:"Front", f:"family_pan_front.jpg"},
+  {cat:"fam", group:G_FAM, label:"PAN card", sub:"Back", f:"family_pan_back.jpg"},
+  {cat:"fam", group:G_FAM, label:"Driving licence", sub:"Page 1", f:"family_driving_licence_p1.jpg"},
+  {cat:"fam", group:G_FAM, label:"Driving licence", sub:"Page 2", f:"family_driving_licence_p2.jpg"},
+  {cat:"fam", group:G_FAM, label:"Vehicle RC", sub:"Front", f:"family_vehicle_rc_front.jpg"},
+  {cat:"fam", group:G_FAM, label:"Vehicle RC", sub:"Back", f:"family_vehicle_rc_back.jpg"},
+  {cat:"fam", group:G_FAM, label:"Community certificate", f:"family_community_cert.jpg"},
+  {cat:"fam", group:G_FAM, label:"Old transfer certificate", sub:"Serial 26/2000-2001, page 1", f:"family_tc_old2_p1.jpg"},
+  {cat:"fam", group:G_FAM, label:"Old transfer certificate", sub:"Serial 26/2000-2001, page 2", f:"family_tc_old2_p2.jpg"},
+  {cat:"fam", group:G_FAM, label:"Old transfer certificate", sub:"Serial 148/89-90, page 1", f:"family_tc_old_p1.jpg"},
+  {cat:"fam", group:G_FAM, label:"Old transfer certificate", sub:"Serial 148/89-90, page 2", f:"family_tc_old_p2.jpg"},
 ];
-
 const CATS = [
-  {id:"all", label:"All"},
-  {id:"aravind-id", label:"Aravindhan ID"},
-  {id:"aravind-vehicle", label:"Licence & Vehicle"},
-  {id:"aravind-edu", label:"Education"},
-  {id:"family", label:"Family"},
+  {id:"all",label:"All"},{id:"id",label:"Aravindhan ID"},{id:"veh",label:"Licence & Vehicle"},
+  {id:"edu",label:"Education"},{id:"fam",label:"Family"}
 ];
 
-const tabsEl = document.getElementById("tabs");
-const groupsEl = document.getElementById("groups");
-const countLabel = document.getElementById("countLabel");
+const $ = id => document.getElementById(id);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+const PAYLOAD = window.PAYLOAD;
+async function deriveKey(pw){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    {name:"PBKDF2", salt:b64(PAYLOAD.salt), iterations:PAYLOAD.iter, hash:"SHA-256"},
+    base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+}
+async function decryptFile(key, name){
+  const e = PAYLOAD.files[name];
+  const buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(e.iv)}, key, b64(e.ct));
+  return URL.createObjectURL(new Blob([buf], {type:"image/jpeg"}));
+}
+
+$("lockForm").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const pw = $("pw").value;
+  if(!pw) return;
+  const btn = $("unlockBtn");
+  btn.disabled = true; btn.textContent = "Unlocking…"; $("err").textContent = "";
+  try{
+    if(!PAYLOAD) throw new Error("nodata");
+    if(!window.crypto || !crypto.subtle) throw new Error("nocrypto");
+    const key = await deriveKey(pw);
+    // wrong password fails on the first file
+    DOCS[0].url = await decryptFile(key, DOCS[0].f);
+    await Promise.all(DOCS.slice(1).map(async d => { d.url = await decryptFile(key, d.f); }));
+    $("lock").hidden = true; $("vault").hidden = false;
+    renderTabs(); renderGroups();
+  }catch(e){
+    $("err").textContent = e.message === "nocrypto"
+      ? "Intha browser la unlock aagala. https link la (github.io) open pannunga."
+      : e.message === "nodata"
+      ? "vault-data.js file kaanom. index.html kooda repo la upload pannunga."
+      : "Password thappu. Marubadiyum try pannunga.";
+    btn.disabled = false; btn.textContent = "Unlock";
+  }
+});
 
 let activeCat = "all";
 try{ activeCat = localStorage.getItem("vaultTab") || "all"; }catch(e){}
+let visible = [];
 
 function renderTabs(){
-  tabsEl.innerHTML = "";
-  CATS.forEach(c=>{
-    const btn = document.createElement("button");
-    btn.className = "tab";
-    btn.textContent = c.label;
-    btn.setAttribute("role","tab");
-    btn.setAttribute("aria-selected", String(c.id===activeCat));
-    btn.addEventListener("click", ()=>{
+  const el = $("tabs"); el.innerHTML = "";
+  CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.type = "button"; b.textContent = c.label;
+    b.setAttribute("role","tab"); b.setAttribute("aria-selected", String(c.id === activeCat));
+    b.addEventListener("click", () => {
       activeCat = c.id;
-      try{ localStorage.setItem("vaultTab", activeCat); }catch(e){}
-      renderTabs();
-      renderGroups();
+      try{ localStorage.setItem("vaultTab", c.id); }catch(e){}
+      renderTabs(); renderGroups(); window.scrollTo(0,0);
     });
-    tabsEl.appendChild(btn);
+    el.appendChild(b);
   });
 }
-
-let visibleDocs = [];
 
 function renderGroups(){
-  const docs = activeCat==="all" ? DOCS : DOCS.filter(d=>d.cat===activeCat);
-  visibleDocs = docs;
-  countLabel.textContent = docs.length + (docs.length===1 ? " document" : " documents");
-
-  const byGroup = {};
-  const order = [];
-  docs.forEach(d=>{
-    if(!byGroup[d.group]){ byGroup[d.group]=[]; order.push(d.group); }
-    byGroup[d.group].push(d);
-  });
-
-  groupsEl.innerHTML = "";
-  order.forEach(groupName=>{
-    const section = document.createElement("section");
-    section.className = "group";
-    const h2 = document.createElement("h2");
-    h2.textContent = groupName;
-    section.appendChild(h2);
-
-    const grid = document.createElement("div");
-    grid.className = "grid";
-    byGroup[groupName].forEach(d=>{
-      const idx = visibleDocs.indexOf(d);
-      const card = document.createElement("div");
-      card.className = "card";
-      card.addEventListener("click", ()=>openLightbox(idx));
-      const thumb = document.createElement("div");
-      thumb.className = "thumb";
-      const img = document.createElement("img");
-      img.src = d.src;
-      img.loading = "lazy";
-      img.alt = d.label;
-      thumb.appendChild(img);
-      card.appendChild(thumb);
-      const label = document.createElement("div");
-      label.className = "label";
-      label.textContent = d.label;
-      card.appendChild(label);
-      if(d.sub){
-        const sub = document.createElement("div");
-        sub.className = "sub";
-        sub.textContent = d.sub;
-        card.appendChild(sub);
-      }
-      grid.appendChild(card);
+  visible = activeCat === "all" ? DOCS : DOCS.filter(d => d.cat === activeCat);
+  $("countLabel").textContent = visible.length + (visible.length === 1 ? " document" : " documents");
+  const root = $("groups"); root.innerHTML = "";
+  const groups = [];
+  visible.forEach(d => { if(!groups.includes(d.group)) groups.push(d.group); });
+  groups.forEach(g => {
+    const sec = document.createElement("section"); sec.className = "group";
+    const h = document.createElement("h2"); h.textContent = g; sec.appendChild(h);
+    const grid = document.createElement("div"); grid.className = "grid";
+    visible.filter(d => d.group === g).forEach(d => {
+      const idx = visible.indexOf(d);
+      const card = document.createElement("button");
+      card.type = "button"; card.className = "card";
+      card.addEventListener("click", () => openLb(idx));
+      const t = document.createElement("div"); t.className = "thumb";
+      const im = document.createElement("img"); im.src = d.url; im.alt = d.label; im.decoding = "async";
+      t.appendChild(im); card.appendChild(t);
+      const m = document.createElement("div"); m.className = "meta";
+      const l = document.createElement("div"); l.className = "label"; l.textContent = d.label; m.appendChild(l);
+      if(d.sub){ const s = document.createElement("div"); s.className = "sub"; s.textContent = d.sub; m.appendChild(s); }
+      card.appendChild(m); grid.appendChild(card);
     });
-    section.appendChild(grid);
-    groupsEl.appendChild(section);
+    sec.appendChild(grid); root.appendChild(sec);
   });
 }
 
-const lightbox = document.getElementById("lightbox");
-const lbImg = document.getElementById("lbImg");
-const lbTitle = document.getElementById("lbTitle");
-const lbPrev = document.getElementById("lbPrev");
-const lbNext = document.getElementById("lbNext");
-let lbIndex = 0;
-
-function openLightbox(idx){ lbIndex = idx; showLightboxItem(); lightbox.hidden = false; }
-function showLightboxItem(){
-  const d = visibleDocs[lbIndex];
-  lbImg.src = d.src;
-  lbImg.alt = d.label;
-  lbTitle.textContent = d.label + (d.sub ? " · " + d.sub : "");
-  lbPrev.disabled = lbIndex<=0;
-  lbNext.disabled = lbIndex>=visibleDocs.length-1;
+let lbIdx = 0;
+function showLb(){
+  const d = visible[lbIdx];
+  $("lbImg").src = d.url; $("lbImg").alt = d.label;
+  $("lbTitle").textContent = d.label + (d.sub ? " · " + d.sub : "");
+  $("lbPrev").disabled = lbIdx <= 0; $("lbNext").disabled = lbIdx >= visible.length - 1;
 }
-document.getElementById("lbClose").addEventListener("click", ()=>{ lightbox.hidden = true; });
-lbPrev.addEventListener("click", ()=>{ if(lbIndex>0){ lbIndex--; showLightboxItem(); } });
-lbNext.addEventListener("click", ()=>{ if(lbIndex<visibleDocs.length-1){ lbIndex++; showLightboxItem(); } });
-lightbox.addEventListener("click", (e)=>{ if(e.target===lightbox){ lightbox.hidden = true; } });
-document.addEventListener("keydown",(e)=>{
-  if(lightbox.hidden) return;
-  if(e.key==="Escape") lightbox.hidden = true;
-  if(e.key==="ArrowLeft" && !lbPrev.disabled){ lbIndex--; showLightboxItem(); }
-  if(e.key==="ArrowRight" && !lbNext.disabled){ lbIndex++; showLightboxItem(); }
+function openLb(i){ lbIdx = i; showLb(); $("lightbox").hidden = false; }
+function closeLb(){ $("lightbox").hidden = true; }
+$("lbClose").addEventListener("click", closeLb);
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function saveBlobUrl(url, name){
+  const a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+$("lbDl").addEventListener("click", () => {
+  const d = visible[lbIdx];
+  saveBlobUrl(d.url, slug(d.label + (d.sub ? " " + d.sub : "")) + ".jpg");
 });
 
-renderTabs();
-renderGroups();
+let jspdfPromise = null;
+function loadJsPdf(){
+  if(window.jspdf) return Promise.resolve();
+  if(!jspdfPromise) jspdfPromise = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+    s.onload = res; s.onerror = () => { jspdfPromise = null; rej(new Error("jspdf")); };
+    document.head.appendChild(s);
+  });
+  return jspdfPromise;
+}
+function loadImg(url){
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+}
+$("pdfBtn").addEventListener("click", async () => {
+  const btn = $("pdfBtn"); btn.disabled = true; const old = btn.innerHTML; btn.textContent = "Preparing…";
+  try{
+    await loadJsPdf();
+    const { jsPDF } = window.jspdf;
+    let doc = null;
+    for(const d of visible){
+      const im = await loadImg(d.url);
+      const land = im.naturalWidth > im.naturalHeight;
+      if(!doc) doc = new jsPDF({orientation: land ? "l" : "p", unit: "mm", format: "a4"});
+      else doc.addPage("a4", land ? "l" : "p");
+      const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight(), m = 8;
+      const r = Math.min((pw - 2*m) / im.naturalWidth, (ph - 2*m) / im.naturalHeight);
+      const w = im.naturalWidth * r, h = im.naturalHeight * r;
+      doc.addImage(im, "JPEG", (pw - w) / 2, (ph - h) / 2, w, h, undefined, "FAST");
+    }
+    const cat = CATS.find(c => c.id === activeCat);
+    doc.save("family-documents-" + slug(cat ? cat.label : "all") + ".pdf");
+  }catch(e){
+    alert("PDF create aagala. Internet check pannitu marubadiyum try pannunga.");
+  }
+  btn.disabled = false; btn.innerHTML = old;
+});
+$("lbPrev").addEventListener("click", () => { if(lbIdx > 0){ lbIdx--; showLb(); } });
+$("lbNext").addEventListener("click", () => { if(lbIdx < visible.length - 1){ lbIdx++; showLb(); } });
+document.addEventListener("keydown", e => {
+  if($("lightbox").hidden) return;
+  if(e.key === "Escape") closeLb();
+  if(e.key === "ArrowLeft" && lbIdx > 0){ lbIdx--; showLb(); }
+  if(e.key === "ArrowRight" && lbIdx < visible.length - 1){ lbIdx++; showLb(); }
+});
 </script>
+</body>
+</html>
